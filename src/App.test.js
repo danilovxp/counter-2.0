@@ -1,12 +1,12 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
 import App from './App';
 
 test('adjusts numeric counters independently and clears the entry field', () => {
   const { getByPlaceholderText, getByText, getAllByText } = render(<App />);
   expect(getByText('Click on button')).toBeInTheDocument();
   const input = getByPlaceholderText('write numbers here');
+  expect(input.type).toBe('number');
   for (const value of ['10', '-2']) {
     fireEvent.change(input, { target: { value } });
     fireEvent.click(getByText('add'));
